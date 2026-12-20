@@ -22,13 +22,38 @@ function newSongId(): string {
 
 export async function listSongs(): Promise<Song[]> { return read() }
 export async function addSong(input: SongInput): Promise<Song> {
+  const [song] = await addSongs([input])
+  return song
+}
+
+function normalizeSong(input: SongInput): SongInput {
   const title = input.title.trim()
   const artist = input.artist.trim()
   if (!title || !artist) throw new Error('곡명과 가수를 입력해 주세요.')
-  const song = { id: newSongId(), createdAt: new Date().toISOString(), title, artist,
+  return { title, artist,
     tags: [...new Set(input.tags.map(t => t.trim()).filter(Boolean))] }
-  const save = () => localStorage.setItem(storageKey, JSON.stringify([song, ...read()]))
+}
+
+async function writeSongs(change: (songs: Song[]) => Song[]) {
+  const save = () => localStorage.setItem(storageKey, JSON.stringify(change(read())))
   if (navigator.locks) await navigator.locks.request(storageKey, save)
   else save()
-  return song
+}
+
+export async function updateSong(id: string, input: SongInput) {
+  const fields = normalizeSong(input)
+  await writeSongs(songs => {
+    const index = songs.findIndex(song => song.id === id)
+    if (index < 0) throw new Error('수정할 곡을 찾을 수 없어요.')
+    songs[index] = { ...songs[index], ...fields }
+    return songs
+  })
+}
+
+export async function addSongs(inputs: SongInput[]): Promise<Song[]> {
+  const songs = inputs.map(input => ({
+    ...normalizeSong(input), id: newSongId(), createdAt: new Date().toISOString()
+  }))
+  await writeSongs(existing => [...songs, ...existing])
+  return songs
 }
