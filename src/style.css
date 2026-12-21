@@ -41,5 +41,7 @@ dialog{border:0;border-radius:18px;width:min(425px,92vw);padding:26px;color:inhe
 @media(max-width:700px){.record{width:220px;right:-115px;top:25%}.hero{padding:30px 20px}.library{padding:18px}.tools{flex-wrap:wrap}.library .search{width:100%}.search input{width:100%}li{flex-wrap:wrap}}
 .upload-icon{width:1em;height:1em;background:currentColor;mask:url("./upload.png") center/contain no-repeat}
 .import-message:not(:empty){margin-top:12px}
-.song-card{position:relative}
+.song-card{position:relative;flex-wrap:nowrap}
+.song-card > div{min-width:0}
+.song-card strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .edit-song{position:absolute;inset:0;width:100%;background:transparent;border:0}
