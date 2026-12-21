@@ -27,6 +27,9 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,45px);letter-spacing:-.06em}
 .library{margin-top:calc(32px * 2 / 3);background:white;border:0;border-radius:19px;padding:28px}
 h2{font-size:23px;letter-spacing:-.05em}
 .search{gap:6px;background:#f8f7fa;border:0;border-radius:9px;padding:0 11px}.search span{font-size:24px}.search input{background:transparent;border:0;padding:10px 0;width:175px}
+.search:focus-within{outline:2px solid #9284ed;outline-offset:2px}
+.search input{min-width:0}
+.search input:focus{outline:none}
 .filters{display:flex;gap:7px;flex-wrap:wrap}.filters{margin:19px 0}.filters button{font-size:13px;border-radius:20px;overflow-wrap:anywhere}
 button[aria-pressed=true],.save{background:#514098;color:white;border-color:#514098}
 .filters button{border:0}
