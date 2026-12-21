@@ -119,6 +119,9 @@ function App() {
       ))}</ul> : <div className="empty"><i className="note">♫</i><h3>{songs.length ? '조건에 맞는 곡이 없어요' : '아직 등록된 곡이 없어요'}</h3>{songs.length ? <button onClick={()=>{setQuery('');setFilterTags([])}}>전체 목록 보기</button> : <button onClick={() => openEditor()}>첫 번째 곡 등록하기</button>}</div>}
       </section>
     </main>
+    <button className="back-to-top" type="button" aria-label="맨 위로 이동" onClick={() => window.scrollTo({
+      top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    })} />
     <dialog ref={dialog} aria-labelledby="dialog-title"><form onSubmit={submit}><div className="tools"><h2 id="dialog-title">{editingId === null ? '곡 등록' : '곡 수정'}</h2><button className="dialog-close" type="button" aria-label="닫기" onClick={()=>dialog.current?.close()}>×</button></div>
       <label>곡명<input name="title" value={title} onChange={e => setTitle(e.target.value)} required placeholder="노래 제목"/></label><label>가수<input name="artist" value={artist} onChange={e => setArtist(e.target.value)} required placeholder="가수 이름"/></label>
       <label>태그<input value={tagsInput} onChange={e=>setTagsInput(e.target.value)} placeholder="쉼표로 구분해 입력"/></label>

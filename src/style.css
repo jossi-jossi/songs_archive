@@ -45,3 +45,9 @@ dialog{border:0;border-radius:18px;width:min(425px,92vw);padding:26px;color:inhe
 .song-card > div{min-width:0}
 .song-card strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .edit-song{position:absolute;inset:0;width:100%;background:transparent;border:0}
+.back-to-top{
+  position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2;
+  width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  background:#514098;color:white;box-shadow:0 3px 12px #30295733;
+}
+.back-to-top::before{content:"";width:20px;height:20px;background:currentColor;mask:url("./up-arrow.png") center/contain no-repeat}
