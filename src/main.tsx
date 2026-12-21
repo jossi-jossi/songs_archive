@@ -115,7 +115,6 @@ function App() {
         <li className="song-card" key={s.id}>
           <button className="edit-song" onClick={() => openEditor(s)} aria-label={`${s.title} · ${s.artist} 수정`} />
           <i className="note" aria-hidden="true">♫</i><div><strong>{s.title}</strong><p>{s.artist}</p></div>
-          <div className="labels">{s.tags.map(t=><button key={t} aria-pressed={filterTags.includes(t)} onClick={()=>toggleFilterTag(t)}># {t}</button>)}</div>
         </li>
       ))}</ul> : <div className="empty"><i className="note">♫</i><h3>{songs.length ? '조건에 맞는 곡이 없어요' : '아직 등록된 곡이 없어요'}</h3>{songs.length ? <button onClick={()=>{setQuery('');setFilterTags([])}}>전체 목록 보기</button> : <button onClick={() => openEditor()}>첫 번째 곡 등록하기</button>}</div>}
       </section>
